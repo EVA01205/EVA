@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>铁与火之歌 - 中国历史兵器与器物文明</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --iron-black: #050505;
+            --fire-red: #c8102e;
+            --bronze-gold: #b8860b;
+            --dark-gray: #111111;
+            --light-gray: #2a2a2a;
+        }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--iron-black);
+            color: #d0d0d0;
+            overflow-x: hidden;
+        }
+        .calligraphy-title {
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        .navbar {
+            transition: all 0.4s ease;
+            backdrop-filter: blur(15px);
+        }
+        .navbar.scrolled {
+            background-color: rgba(5, 5, 5, 0.98);
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.9);
+        }
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--iron-black) 0%, #1a0808 30%, #0a0a05 70%, var(--iron-black) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 25% 75%, rgba(200, 16, 46, 0.12) 0%, transparent 55%),
+                radial-gradient(circle at 75% 25%, rgba(184, 134, 11, 0.08) 0%, transparent 55%);
+            animation: heroPulse 8s ease-in-out infinite;
+        }
+        @keyframes heroPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        .decorative-line {
+            background: linear-gradient(90deg, transparent, var(--bronze-gold), transparent);
+        }
+        .decorative-dot {
+            background: radial-gradient(circle, var(--bronze-gold) 0%, transparent 70%);
+        }
+        .artifact-card {
+            background: linear-gradient(145deg, var(--dark-gray) 0%, #080808 100%);
+            border: 1px solid rgba(184, 134, 11, 0.18);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .artifact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--bronze-gold), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .artifact-card:hover::before {
+            opacity: 1;
+        }
+        .artifact-card:hover {
+            border-color: var(--bronze-gold);
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(184, 134, 11, 0.18);
+        }
+        .timeline-container {
+            position: relative;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--fire-red), var(--bronze-gold), var(--fire-red));
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 100px;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 35px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--bronze-gold);
+            border: 4px solid var(--iron-black);
+            transform: translateX(-50%);
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(184, 134, 11, 0.5);
+        }
+        .btn-epic {
+            background: linear-gradient(135deg, var(--fire-red) 0%, #7a0000 100%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.1em;
+        }
+        .btn-epic::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+            transition: left 0.6s;
+        }
+        .btn-epic:hover::before {
+            left: 100%;
+        }
+        .btn-epic:hover {
+            transform: scale(1.06);
+            box-shadow: 0 12px 50px rgba(200, 16, 46, 0.45);
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .text-shadow-epic {
+            text-shadow: 0 0 30px var(--fire-red), 0 0 60px rgba(200,16,46,0.3);
+        }
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(184, 134, 11, 0.3), transparent);
+        }
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem !important;
+            }
+            .timeline-line {
+                left: 25px;
+            }
+            .timeline-dot {
+                left: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar fixed top-0 left-0 right-0 z-50 py-6 px-10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <div class="w-14 h-14 rounded-full border-2 border-var(--bronze-gold) flex items-center justify-center" style="border-color: var(--bronze-gold);">
+                    <span class="calligraphy-title text-2xl" style="color: var(--bronze-gold);">铁</span>
+                </div>
+                <span class="calligraphy-title text-4xl text-white tracking-widest">铁火文明</span>
+            </div>
+            <div class="hidden xl:flex space-x-12">
+                <a href="#hero" class="text-gray-300 hover:text-white transition-colors text-lg tracking-wide">首页</a>
+                <a href="#dawn" class="text-gray-300 hover:text-white transition-colors text-lg tracking-wide">文明曙光</a>
+                <a href="#swords" class="text-gray-300 hover:text-white transition-colors text-lg tracking-wide">百兵之君</a>
+                <a href="#combat" class="text-gray-300 hover:text-white transition-colors text-lg tracking-wide">实战王者</a>
+                <a href="#ranged" class="text-gray-300 hover:text-white transition-colors text-lg tracking-wide">远程威慑</a>
+                <a href="#ceremony" class="text-gray-300 hover:text-white transition-colors text-lg tracking-wide">礼仪重器</a>
+                <a href="#heritage" class="text-gray-300 hover:text-white transition-colors text-lg tracking-wide">传承创新</a>
+            </div>
+            <button id="mobileMenuBtn" class="xl:hidden text-white">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="mobileMenu" class="hidden xl:hidden mt-8 bg-dark-gray rounded-3xl p-8 border border-gray-800">
+            <a href="#hero" class="block py-4 text-gray-300 hover:text-white text-xl tracking-wide">首页</a>
+            <a href="#dawn" class="block py-4 text-gray-300 hover:text-white text-xl tracking-wide">文明曙光</a>
+            <a href="#swords" class="block py-4 text-gray-300 hover:text-white text-xl tracking-wide">百兵之君</a>
+            <a href="#combat" class="block py-4 text-gray-300 hover:text-white text-xl tracking-wide">实战王者</a>
+            <a href="#ranged" class="block py-4 text-gray-300 hover:text-white text-xl tracking-wide">远程威慑</a>
+            <a href="#ceremony" class="block py-4 text-gray-300 hover:text-white text-xl tracking-wide">礼仪重器</a>
+            <a href="#heritage" class="block py-4 text-gray-300 hover:text-white text-xl tracking-wide">传承创新</a>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero-section flex items-center justify-center">
+        <div class="hero-content text-center z-10 px-10 max-w-6xl">
+            <p class="text-2xl md:text-3xl text-gray-400 mb-8 tracking-[0.3em] uppercase">Iron & Fire · Chinese Weapon Civilization</p>
+            <div class="decorative-line h-1 w-64 mx-auto mb-10"></div>
+            <h1 class="calligraphy-title text-8xl md:text-[10rem] text-white mb-10 leading-tight text-shadow-epic">
+                铁与火之歌
+            </h1>
+            <div class="decorative-line h-1 w-48 mx-auto mb-10"></div>
+            <p class="text-3xl md:text-4xl text-gray-200 mb-8 font-light tracking-wider">中国历史兵器与器物文明</p>
+            <p class="text-xl md:text-2xl text-gray-400 mb-16 max-w-4xl mx-auto leading-relaxed">
+                从块炼铁的星星之火，到百炼钢的炉火纯青；从青铜礼器的庄严厚重，到实战神兵的寒光凛冽。<br class="hidden md:block">
+                铁与火的碰撞，铸就了中华文明五千年的锋刃与辉煌，书写了一部波澜壮阔的兵器史诗。
+            </p>
+            <div class="flex flex-col md:flex-row gap-8 justify-center">
+                <a href="#dawn" class="btn-epic inline-block px-16 py-6 rounded-full text-white font-bold text-2xl tracking-widest">
+                    开启文明之旅
+                </a>
+                <a href="#swords" class="inline-block px-16 py-6 rounded-full text-white font-bold text-2xl tracking-widest border-2 border-gray-600 hover:border-gray-400 transition-colors">
+                    浏览兵器图谱
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-16 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-12 h-12 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section id="dawn" class="py-40 px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-32 fade-in-up">
+                <p class="text-gray-500 text-2xl tracking-[0.3em] mb-6 uppercase">The Dawn of Civilization</p>
+                <h2 class="calligraphy-title text-7xl md:text-8xl mb-8" style="color: var(--bronze-gold);">文明曙光</h2>
+                <div class="decorative-line h-1 w-40 mx-auto mb-8"></div>
+                <p class="text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                    西周晚期，当块炼铁的第一缕火光在中原大地上燃起，中华文明便悄然开启了铁器时代的序幕。
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-20 items-start">
+                <div class="space-y-10 fade-in-up">
+                    <div class="artifact-card rounded-3xl p-12">
+                        <div class="flex items-center mb-8">
+                            <div class="w-16 h-16 rounded-full flex items-center justify-center mr-6" style="background-color: rgba(184, 134, 11, 0.15);">
+                                <span class="text-3xl font-black" style="color: var(--bronze-gold);">01</span>
+                            </div>
+                            <div>
+                                <h3 class="text-5xl font-black text-white mb-2">玉柄铁剑</h3>
+                                <p class="text-3xl" style="color: var(--bronze-gold);">中华第一剑</p>
+                            </div>
+                        </div>
+                        <div class="space-y-6 text-lg text-gray-300 leading-relaxed">
+                            <p>
+                                1990年，河南省三门峡市虢国墓地，一件沉睡了近三千年的兵器重见天日。它便是玉柄铁剑，通长34.2厘米，由铁质剑身、铜质柄芯与和田青玉剑柄三部分组成，被誉为“中华第一剑”。
+                            </p>
+                            <p>
+                                在此之前，中国已知的人工冶铁实物始于春秋时期，而玉柄铁剑的出土，将这一历史提前了近两个世纪，确凿无疑地证明了中国在西周晚期便已掌握了人工冶铁技术，是中华文明从青铜时代迈向铁器时代的关键物证。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="artifact-card rounded-2xl p-8">
+                            <p class="text-gray-500 text-sm mb-3 tracking-wider">年代</p>
+                            <p class="text-4xl font-black text-white mb-2">西周晚期</p>
+                            <p class="text-gray-400 text-lg">约公元前8世纪</p>
+                        </div>
+                        <div class="artifact-card rounded-2xl p-8">
+                            <p class="text-gray-500 text-sm mb-3 tracking-wider">出土地</p>
+                            <p class="text-4xl font-black text-white mb-2">河南三门峡</p>
+                            <p class="text-gray-400 text-lg">虢国墓地M2001号墓</p>
+                        </div>
+                        <div class="artifact-card rounded-2xl p-8">
+                            <p class="text-gray-500 text-sm mb-3 tracking-wider">通长</p>
+                            <p class="text-4xl font-black text-white mb-2">34.2厘米</p>
+                            <p class="text-gray-400 text-lg">其中残长20厘米</p>
+                        </div>
+                        <div class="artifact-card rounded-2xl p-8">
+                            <p class="text-gray-500 text-sm mb-3 tracking-wider">收藏地</p>
+                            <p class="text-4xl font-black text-white mb-2">河南博物院</p>
+                            <p class="text-gray-400 text-lg">镇馆之宝之一</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-10 fade-in-up">
+                    <div class="artifact-card rounded-3xl p-12">
+                        <h4 class="text-3xl font-bold mb-8" style="color: var(--fire-red);">工艺结构解析</h4>
+                        <div class="space-y-8">
+                            <div class="flex items-start p-6 rounded-2xl" style="background-color: rgba(184, 134, 11, 0.06);">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center mr-6 flex-shrink-0" style="background-color: rgba(192, 192, 192, 0.15);">
+                                    <div class="w-6 h-6 rounded-full" style="background-color: #C0C0C0;"></div>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-white mb-3">铁质剑身</p>
+                                    <p class="text-gray-400 text-lg leading-relaxed">
+                                        采用块炼渗碳钢技术锻打而成。将铁矿石在较低温度下还原为海绵铁，再经反复加热、锻打、折叠，挤出杂质，同时使铁件表面渗碳，形成兼具韧性与硬度的渗碳钢。这是中国目前发现的最早的人工冶铁实物。
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start p-6 rounded-2xl" style="background-color: rgba(184, 134, 11, 0.06);">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center mr-6 flex-shrink-0" style="background-color: rgba(184, 134, 11, 0.15);">
+                                    <div class="w-6 h-6 rounded-full" style="background-color: var(--bronze-gold);"></div>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-white mb-3">铜质柄芯</p>
+                                    <p class="text-gray-400 text-lg leading-relaxed">
+                                        位于剑身与玉柄之间，起到过渡与加固的关键作用。铜质柄芯一端嵌入玉柄，另一端连接铁质剑身，既解决了铁与玉两种材质难以直接结合的问题，又通过铜的延展性缓冲了战斗中的冲击力，防止玉柄碎裂。
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start p-6 rounded-2xl" style="background-color: rgba(184, 134, 11, 0.06);">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center mr-6 flex-shrink-0" style="background-color: rgba(143, 188, 143, 0.15);">
+                                    <div class="w-6 h-6 rounded-full" style="background-color: #8FBC8F;"></div>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-white mb-3">和田青玉剑柄</p>
+                                    <p class="text-gray-400 text-lg leading-relaxed">
+                                        采用和田青玉雕琢而成，呈竹节造型，温润光洁，象征君子品格。玉柄不仅是身份与地位的象征，更体现了西周时期“君子比德于玉”的文化观念。实用兵器与礼仪玉器的完美结合，彰显了墓主人虢国国君的尊贵身份。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="artifact-card rounded-3xl p-12">
+                        <h4 class="text-3xl font-bold mb-8" style="color: var(--fire-red);">历史意义与影响</h4>
+                        <div class="space-y-6 text-lg text-gray-300 leading-relaxed">
+                            <p>
+                                <span class="text-white font-bold text-xl">冶铁史的里程碑：</span>玉柄铁剑的出土，将中国人工冶铁的历史从春秋时期提前至西周晚期，改写了中国冶铁史的编年，为研究中国早期铁器时代的技术发展提供了无可替代的实物证据。
+                            </p>
+                            <p>
+                                <span class="text-white font-bold text-xl">技术传承的见证：</span>块炼渗碳钢技术的应用，表明西周时期的工匠已初步掌握了铁的渗碳硬化原理。这一技术在此后的数百年中不断发展，最终在汉代形成了成熟的百炼钢工艺，为中国钢铁文明的辉煌奠定了基础。
+                            </p>
+                            <p>
+                                <span class="text-white font-bold text-xl">文明融合的象征：</span>铁的坚韧、铜的延展、玉的温润，三种材质、三种工艺、三种文化符号在一件器物上完美融合，不仅是技术的杰作，更是中华文明“和而不同”理念的绝佳诠释。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-5xl mx-auto"></div>
+
+    <section id="swords" class="py-40 px-10" style="background: linear-gradient(180deg, var(--iron-black) 0%, #0f0808 50%, var(--iron-black) 100%);">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-32 fade-in-up">
+                <p class="text-gray-500 text-2xl tracking-[0.3em] mb-6 uppercase">The Lord of All Weapons</p>
+                <h2 class="calligraphy-title text-7xl md:text-8xl mb-8" style="color: var(--bronze-gold);">百兵之君</h2>
+                <div class="decorative-line h-1 w-40 mx-auto mb-8"></div>
+                <p class="text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                    剑，古之圣品也，至尊至贵，人神咸崇。短兵之祖，近搏之器，携之则威武，佩之则儒雅。
+                </p>
+            </div>
+            
+            <div class="timeline-container">
+                <div class="timeline-line hidden md:block"></div>
+                
+                <div class="timeline-item fade-in-up">
+                    <div class="timeline-dot hidden md:block"></div>
+                    <div class="grid md:grid-cols-2 gap-16 items-start">
+                        <div class="md:text-right md:pr-16">
+                            <div class="artifact-card rounded-3xl p-12 inline-block text-left">
+                                <div class="flex items-center mb-8 md:justify-end">
+                                    <span class="px-6 py-3 rounded-full text-lg font-bold tracking-wider" style="background-color: rgba(184, 134, 11, 0.2); color: var(--bronze-gold);">春秋晚期 · 公元前5世纪</span>
+                                </div>
+                                <h3 class="text-5xl font-black text-white mb-6">越王勾践剑</h3>
+                                <p class="text-3xl mb-8" style="color: var(--fire-red);">天下第一剑 · 千年不锈</p>
+                                <div class="space-y-6 text-lg text-gray-300 leading-relaxed">
+                                    <p>
+                                        1965年，湖北省江陵县望山楚墓群1号墓，一柄青铜剑在地下沉睡了2500余年后重见天日。拔剑出鞘，寒光凛冽，毫无锈蚀，刃口锋利，可轻松划破20层叠纸。剑身满饰黑色菱形暗纹，剑格正面镶蓝色琉璃，背面镶绿松石，近剑格处有两行鸟篆铭文：“越王鸠浅（勾践），自作用剑”。
+                                    </p>
+                                    <p>
+                                        此剑通长55.6厘米，宽4.6厘米，柄长8.4厘米，重875克。它不仅是越国历史的见证，更是中国古代青铜铸造工艺的巅峰之作，被誉为“天下第一剑”，现藏于湖北省博物馆，为镇馆之宝。
+                                    </p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-6 mt-10">
+                                    <div class="p-6 rounded-2xl" style="background-color: rgba(184, 134, 11, 0.08);">
+                                        <p class="text-gray-500 text-sm mb-3 tracking-wider">核心技术</p>
+                                        <p class="text-2xl font-bold text-white">复合铸造法</p>
+                                        <p class="text-gray-400 text-sm mt-2">剑脊含锡量低（约10%），韧性好不易折断；剑刃含锡量高（约20%），硬度高锋利无比</p>
+                                    </div>
+                                    <div class="p-6 rounded-2xl" style="background-color: rgba(200, 16, 46, 0.08);">
+                                        <p class="text-gray-500 text-sm mb-3 tracking-wider">千年不锈之谜</p>
+                                        <p class="text-2xl font-bold text-white">含铬盐氧化层</p>
+                                        <p class="text-gray-400 text-sm mt-2">剑身表面有一层约10微米厚的含铬氧化层，起到了极佳的防锈作用，这一技术比西方早了2000多年</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:pl-16 space-y-8 fade-in-up">
+                            <div class="artifact-card rounded-3xl p-10">
+                                <h4 class="text-3xl font-bold mb-6" style="color: var(--bronze-gold);">铭文详解</h4>
+                                <p class="text-2xl font-bold text-white mb-4 text-center tracking-widest">越王鸠浅，自作用剑</p>
+                                <p class="text-lg text-gray-300 leading-relaxed">
+                                    铭文采用鸟虫书字体，这是春秋时期流行于南方诸国的一种美术字体，笔画纤细蜿蜒，如鸟虫飞舞，极具装饰性。“鸠浅”即“勾践”的通假字，确凿无疑地表明了此剑的主人——春秋时期最后一位霸主，越王勾践。
+                                </p>
+                            </div>
+                            <div class="artifact-card rounded-3xl p-10">
+                                <h4 class="text-3xl font-bold mb-6" style="color: var(--bronze-gold);">铸造工艺细节</h4>
+                                <div class="space-y-4 text-lg text-gray-300 leading-relaxed">
+                                    <p><span class="text-white font-bold">▸ 剑身菱形暗纹：</span>采用硫化处理工艺，使铜器表面形成黑色或深色的硫化铜层，既美观又防锈，是中国古代金属表面处理技术的杰出成就。</p>
+                                    <p><span class="text-white font-bold">▸ 剑格镶嵌：</span>正面镶嵌蓝色琉璃，背面镶嵌绿松石，色彩对比鲜明，华丽异常，体现了越国高超的镶嵌工艺。</p>
+                                    <p><span class="text-white font-bold">▸ 剑首同心圆：</span>剑首末端有11道同心圆，圈与圈之间的间距仅0.2毫米，薄如蝉翼，即使以现代工艺也难以复制，是青铜铸造史上的奇迹。</p>
+                                </div>
+                            </div>
+                            <div class="artifact-card rounded-3xl p-10">
+                                <h4 class="text-3xl font-bold mb-6" style="color: var(--bronze-gold);">历史背景</h4>
+                                <p class="text-lg text-gray-300 leading-relaxed">
+                                    公元前494年，吴越夫椒之战，越国大败，越王勾践被迫入吴为奴三年。归国后，勾践卧薪尝胆，励精图治，任用范蠡、文种等贤臣，经过“十年生聚，十年教训”，终于在公元前473年灭吴，成为春秋时期最后一位霸主。此剑正是这一段波澜壮阔历史的见证者。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item fade-in-up">
+                    <div class="timeline-dot hidden md:block"></div>
+                    <div class="grid md:grid-cols-2 gap-16 items-start">
+                        <div class="md:order-2 md:pl-16">
+                            <div class="artifact-card rounded-3xl p-12">
+                                <div class="flex items-center mb-8">
+                                    <span class="px-6 py-3 rounded-full text-lg font-bold tracking-wider" style="background-color: rgba(184, 134, 11, 0.2); color: var(--bronze-gold);">战国 · 秦 · 公元前3世纪</span>
+                                </div>
+                                <h3 class="text-5xl font-black text-white mb-6">秦剑</h3>
+                                <p class="text-3xl mb-8" style="color: var(--fire-red);">统一六国的神兵 · 修长锋利</p>
+                                <div class="space-y-6 text-lg text-gray-300 leading-relaxed">
+                                    <p>
+                                        1974年，秦始皇陵兵马俑坑开始发掘，除了栩栩如生的陶俑、陶马，一批青铜剑也重见天日。这些秦剑通长约81至94.8厘米，远超战国时期其他诸侯国剑长（一般约50至65厘米），其修长的剑身在兵马俑坑中出土的19把青铜剑上得到了完美体现。
+                                    </p>
+                                    <p>
+                                        秦剑不仅长，而且锋利异常。经检测，其刃口锋利度可与现代手术刀相媲美。更令人惊叹的是，其中一把剑被一尊150公斤重的陶俑压弯了45度，当陶俑被移开后，这把青铜剑竟瞬间反弹平直，自然恢复原状，展现了极佳的金属弹性。
+                                    </p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-6 mt-10">
+                                    <div class="p-6 rounded-2xl" style="background-color: rgba(184, 134, 11, 0.08);">
+                                        <p class="text-gray-500 text-sm mb-3 tracking-wider">通长范围</p>
+                                        <p class="text-3xl font-bold text-white">81-94.8厘米</p>
+                                        <p class="text-gray-400 text-sm mt-2">最长者达94.8厘米</p>
+                                    </div>
+                                    <div class="p-6 rounded-2xl" style="background-color: rgba(200, 16, 46, 0.08);">
+                                        <p class="text-gray-500 text-sm mb-3 tracking-wider">含锡量</p>
+                                        <p class="text-3xl font-bold text-white">约21%</p>
+                                        <p class="text-gray-400 text-sm mt-2">硬度与韧性的最佳平衡</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:order-1 md:pr-16 space-y-8 fade-in-up">
+                            <div class="artifact-card rounded-3xl p-10">
+                                <h4 class="text-3xl font-bold mb-6" style="color: var(--bronze-gold);">战术优势：修长剑身的奥秘</h4>
+                                <p class="text-lg text-gray-300 leading-relaxed">
+                                    在战国时期的步兵方阵中，更长的剑意味着更大的攻击范围。当双方士兵近距离格斗时，秦兵的剑可以先刺中对方，这在生死相搏的战场上是决定性的优势。秦军正是凭借着这种兵器优势，在统一六国的战争中所向披靡。
+                                </p>
+                            </div>
+                            <div class="artifact-card rounded-3xl p-10">
+                                <h4 class="text-3xl font-bold mb-6" style="color: var(--bronze-gold);">铸造工艺：标准化生产的先驱</h4>
+                                <div class="space-y-4 text-lg text-gray-300 leading-relaxed">
+                                    <p><span class="text-white font-bold">▸ 铜锡配比精准：</span>秦剑的铜锡配比约为3.5:1，含锡量约21%，这一比例使青铜既具有较高的硬度（HRC约30-35），又保持了良好的韧性，不易折断，达到了青铜剑铸造的最佳配比。</p>
+                                    <p><span class="text-white font-bold">▸ 剑身设计科学：</span>剑身从剑格到剑首逐渐收窄，呈流线型，既减轻了重量，又优化了重心，使挥舞起来更加灵活顺手，同时增强了穿刺力。</p>
+                                    <p><span class="text-white font-bold">▸ 标准化生产：</span>出土的秦剑规格高度统一，误差极小，表明秦国已建立了严格的兵器标准化生产制度，这在2000多年前是极为先进的管理理念。</p>
+                                </div>
+                            </div>
+                            <div class="artifact-card rounded-3xl p-10">
+                                <h4 class="text-3xl font-bold mb-6" style="color: var(--bronze-gold);">记忆合金之谜</h4>
+                                <p class="text-lg text-gray-300 leading-relaxed">
+                                    那把被压弯后瞬间反弹的秦剑，曾被传为“记忆合金”的奇迹。后经科学检测，这其实是由于秦剑采用了中温回火工艺，使青铜具有了良好的弹性，加上剑身修长、器壁较薄，因而能够在变形后迅速恢复原状。这一发现充分展示了秦代工匠对金属热处理技术的深刻理解。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item fade-in-up">
+                    <div class="timeline-dot hidden md:block"></div>
+                    <div class="grid md:grid-cols-2 gap-16 items-start">
+                        <div class="md:text-right md:pr-16">
+                            <div class="artifact-card rounded-3xl p-12 inline-block text-left">
+                                <div class="flex items-center mb-8 md:justify-end">
+                                    <span class="px-6 py-3 rounded-full text-lg font-bold tracking-wider" style="background-color: rgba(184, 134, 11, 0.2); color: var(--bronze-gold);">汉代 · 公元前2世纪-公元2世纪</span>
+                                </div>
+                                <h3 class="text-5xl font-black text-white mb-6">汉代百炼钢剑</h3>
+                                <p class="text-3xl mb-8" style="color: var(--fire-red);">铁器时代的巅峰 · 百炼成钢</p>
+                                <div class="space-y-6 text-lg text-gray-300 leading-relaxed">
+                                    <p>
+                                        汉代是中国铁器时代的巅峰时期，百炼钢技术的成熟与普及，使钢铁兵器彻底取代了青铜兵器，成为战场的绝对主力。所谓“百炼钢”，就是将块炼铁反复加热、折叠、锻打，少则数十次，多则上百次，使钢铁中的杂质不断被挤出，成分更加均匀，质地更加纯净坚韧。
+                                    </p>
+                                    <p>
+                                        1974年，山东省临沂市苍山县汉墓出土了一把东汉永初六年（公元112年）的“三十湅”钢剑，通长111.5厘米，剑身有错金铭文：“永初六年五月丙午造卅湅大刀吉羊（祥）宜子孙”。1978年，江苏省徐州市铜山县汉墓又出土了一把东汉建初二年（公元77年）的“五十湅”钢剑，进一步证实了汉代百炼钢技术的存在与发展。
+                                    </p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-6 mt-10">
+                                    <div class="p-6 rounded-2xl" style="background-color: rgba(184, 134, 11, 0.08);">
+                                        <p class="text-gray-500 text-sm mb-3 tracking-wider">工艺核心</p>
+                                        <p class="text-2xl font-bold text-white">反复折叠锻打</p>
+                                        <p class="text-gray-400 text-sm mt-2">“三十湅”“五十湅”“百湅”，即折叠锻打三十次、五十次、上百次</p>
+                                    </div>
+                                    <div class="p-6 rounded-2xl" style="background-color: rgba(200, 16, 46, 0.08);">
+                                        <p class="text-gray-500 text-sm mb-3 tracking-wider">历史意义</p>
+                                        <p class="text-2xl font-bold text-white">钢铁兵器普及</p>
+                                        <p class="text-gray-400 text-sm mt-2">彻底取代青铜兵器，中国军队全面进入钢铁兵器时代</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:pl-16 space-y-8 fade-in-up">
+                            <div class="artifact-card rounded-3xl p-10">
+                                <h4 class="text-3xl font-bold mb-6" style="color: var(--bronze-gold);">百炼钢工艺详解</h4>
+                                <div class="space-y-4 text-lg text-gray-300 leading-relaxed">
+                                    <p><span class="text-white font-bold">第一步：块炼铁制备：</span>将铁矿石与木炭混合，在较低温度（约1000℃）下还原，得到海绵状的块炼铁。此时的铁含碳量低，质地较软，且含有较多杂质。</p>
+                                    <p><span class="text-white font-bold">第二步：反复加热锻打：</span>将块炼铁加热至高温，然后反复折叠、锻打。这一过程不仅挤出了铁中的氧化物等杂质，还使铁的成分更加均匀，同时在反复加热中，铁件表面会不断渗碳，含碳量逐渐增加，硬度也随之提高。</p>
+                                    <p><span class="text-white font-bold">第三步：淬火与回火：</span>锻打成型后，将剑加热至临界温度以上，然后迅速浸入水或油中淬火，使剑身获得极高的硬度。之后再进行中温回火，消除淬火应力，增加韧性，使剑既坚硬又不易折断。</p>
+                                    <p><span class="text-white font-bold">第四步：研磨与装饰：</span>最后进行精细研磨，使剑身光洁锋利，并根据需要进行错金、镶嵌等装饰，一把百炼钢剑便宣告完成。</p>
+                                </div>
+                            </div>
+                            <div class="artifact-card rounded-3xl p-10">
+                                <h4 class="text-3xl font-bold mb-6" style="color: var(--bronze-gold);">汉代钢铁兵器的影响</h4>
+                                <p class="text-lg text-gray-300 leading-relaxed">
+                                    百炼钢技术的成熟，使汉代军队拥有了当时世界上最精良的钢铁兵器。凭借着这些神兵利器，汉军北击匈奴，西通西域，东平朝鲜，南定百越，建立了一个疆域辽阔的强大帝国。汉代钢铁兵器的发展，不仅奠定了中国此后两千多年兵器发展的基础，也深刻影响了整个东亚地区的兵器文明。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-5xl mx-auto"></div>
+
+    <section id="combat" class="py-40 px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-32 fade-in-up">
+                <p class="text-gray-500 text-2xl tracking-[0.3em] mb-6 uppercase">Kings of the Battlefield</p>
+                <h2 class="calligraphy-title text-7xl md:text-8xl mb-8" style="color: var(--bronze-gold);">实战王者</h2>
+                <div class="decorative-line h-1 w-40 mx-auto mb-8"></div>
+                <p class="text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                    刀劈如闪电，戟刺似雷霆，槊挑若游龙。这些专为战场杀伐而生的兵器，是冷兵器时代最具杀伤力的实战王者。
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-10 mb-24">
+                <div class="artifact-card rounded-3xl overflow-hidden fade-in-up">
+                    <div class="p-12">
+                        <div class="flex items-center mb-8">
+                            <span class="px-5 py-2 rounded-full text-base font-bold tracking-wider" style="background-color: rgba(200, 16, 46, 0.2); color: var(--fire-red);">汉代 · 骑兵主力</span>
+                        </div>
+                        <h3 class="text-5xl font-black text-white mb-6">环首刀</h3>
+                        <p class="text-2xl mb-8" style="color: var(--bronze-gold);">取代汉剑的战场新宠</p>
+                        <div class="space-y-6 text-lg text-gray-300 leading-relaxed mb-10">
+                            <p>
+                                汉代，随着骑兵的兴起，剑的劈砍功能不足的弱点日益凸显。于是，一种更适合骑兵劈砍的兵器——环首刀应运而生，并迅速取代汉剑成为军队的主力兵器。
+                            </p>
+                            <p>
+                                环首刀的特点是单面开刃，刀身较厚，刀柄首端有一个圆环，既可以防止脱手，又可以穿绳系于手腕，便于骑兵在高速冲锋中挥舞。其重心前移的设计，使劈砍威力远超汉剑，成为汉帝国击败匈奴的重要武器。
+                            </p>
+                        </div>
+                        <div class="space-y-4 border-t border-gray-800 pt-8">
+                            <div class="flex justify-between items-center py-4">
+                                <span class="text-gray-500 text-lg">通长</span>
+                                <span class="text-3xl font-black text-white">1.0-1.2米</span>
+                            </div>
+                            <div class="flex justify-between items-center py-4 border-t border-gray-800">
+                                <span class="text-gray-500 text-lg">刃部硬度</span>
+                                <span class="text-3xl font-black text-white">HRC55-58</span>
+                            </div>
+                            <div class="flex justify-between items-center py-4 border-t border-gray-800">
+                                <span class="text-gray-500 text-lg">核心工艺</span>
+                                <span class="text-3xl font-black text-white">百炼钢</span>
+                            </div>
+                            <div class="flex justify-between items-center py-4 border-t border-gray-800">
+                                <span class="text-gray-500 text-lg">标志性特征</span>
+                                <span class="text-3xl font-black text-white">刀柄圆环</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="artifact-card rounded-3xl overflow-hidden fade-in-up" style="transition-delay: 0.15s;">
+                    <div class="p-12">
+                        <div class="flex items-center mb-8">
+                            <span class="px-5 py-2 rounded-full text-base font-bold tracking-wider" style="background-color: rgba(184, 134, 11, 0.2); color: var(--bronze-gold);">唐代 · 冷兵器巅峰</span>
+                        </div>
+                        <h3 class="text-5xl font-black text-white mb-6">唐横刀</h3>
+                        <p class="text-2xl mb-8" style="color: var(--bronze-gold);">刃硬身韧的巅峰之作</p>
+                        <div class="space-y-6 text-lg text-gray-300 leading-relaxed mb-10">
+                            <p>
+                                唐代是中国冷兵器发展的巅峰时期，唐横刀正是这一时期的杰出代表。它采用包钢法与覆土烧刃工艺，刃部坚硬锋利，刀身韧性极佳，兼具了硬度与韧性的完美平衡，是中国古代钢铁兵器的集大成者。
+                            </p>
+                            <p>
+                                唐横刀不仅是唐军的制式兵器，其锻造技术还通过文化交流深刻影响了东亚地区，日本武士刀的发展便直接借鉴了唐横刀的工艺。可以说，唐横刀是大唐帝国武力强盛、文化繁荣的绝佳象征。
+                            </p>
+                        </div>
+                        <div class="space-y-4 border-t border-gray-800 pt-8">
+                            <div class="flex justify-between items-center py-4">
+                                <span class="text-gray-500 text-lg">核心工艺</span>
+                                <span class="text-3xl font-black text-white">包钢法</span>
+                            </div>
+                            <div class="flex justify-between items-center py-4 border-t border-gray-800">
+                                <span class="text-gray-500 text-lg">关键技术</span>
+                                <span class="text-3xl font-black text-white">覆土烧刃</span>
+                            </div>
+                            <div class="flex justify-between items-center py-4 border-t border-gray-800">
+                                <span class="text-gray-500 text-lg">特点</span>
+                                <span class="text-3xl font-black text-white">刃硬身韧</span>
+                            </div>
+                            <div class="flex justify-between items-center py-4 border-t border-gray-800">
+                                <span class="text-gray-500 text-lg">衍生战术</span>
+                                <span class="text-3xl font-black text-white">陌刀阵</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="artifact-card rounded-3xl overflow-hidden fade-in-up" style="transition-delay: 0.3s;">
+                    <div class="p-12">
+                        <div class="flex items-center mb-8">
+                            <span class="px-5 py-2 rounded-full text-base font-bold tracking-wider" style="background-color: rgba(200, 16, 46, 0.2); color: var(--fire-red);">魏晋-唐 · 重装骑兵</span>
+                        </div>
+                        <h3 class="text-5xl font-black text-white mb-6">马槊</h3>
+                        <p class="text-2xl mb-8" style="color: var(--bronze-gold);">重装骑兵的终极杀器</p>
+                        <div class="space-y-6 text-lg text-gray-300 leading-relaxed mb-10">
+                            <p>
+                                马槊是魏晋至唐代重装骑兵的标志性武器，堪称冷兵器时代的“重型坦克”。它由槊首与槊杆两部分组成，槊首为精钢打造，锋利异常；槊杆则采用柘木、桑木等坚韧木材，经浸油、晾晒、反复锤打等十余道工序，耗时数年方能制成。
+                            </p>
+                            <p>
+                                一杆马槊的造价，相当于十把精良的环首刀，非世家大族、精锐骑兵不能装备。在战场上，持槊的重装骑兵冲锋陷阵，如入无人之境，是决定战争胜负的关键力量。
+                            </p>
+                        </div>
+                        <div class="space-y-4 border-t border-gray-800 pt-8">
+                            <div class="flex justify-between items-center py-4">
+                                <span class="text-gray-500 text-lg">通长</span>
+                                <span class="text-3xl font-black text-white">3.5-4.0米</span>
+                            </div>
+                            <div class="flex justify-between items-center py-4 border-t border-gray-800">
+                                <span class="text-gray-500 text-lg">槊杆材料</span>
+                                <span class="text-3xl font-black text-white">柘木/桑木</span>
+                            </div>
+                            <div class="flex justify-between items-center py-4 border-t border-gray-800">
+                                <span class="text-gray-500 text-lg">造价</span>
+                                <span class="text-3xl font-black text-white">≈10把环首刀</span>
+                            </div>
+                            <div class="flex justify-between items-center py-4 border-t border-gray-800">
+                                <span class="text-gray-500 text-lg">使用阶层</span>
+                                <span class="text-3xl font-black text-white">世家精锐</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-start fade-in-up">
+                <div class="artifact-card rounded-3xl p-12">
+                    <div class="flex items-center mb-8">
+                        <span class="px-6 py-3 rounded-full text-lg font-bold tracking-wider" style="background-color: rgba(184, 134, 11, 0.2); color: var(--bronze-gold);">商周-魏晋 · 戈矛组合</span>
+                    </div>
+                    <h3 class="text-5xl font-black text-white mb-8">戟</h3>
+                    <p class="text-2xl mb-8" style="color: var(--fire-red);">勾啄直刺的双重利器</p>
+                    <div class="space-y-6 text-lg text-gray-300 leading-relaxed">
+                        <p>
+                            戟是戈与矛的组合体，兼具勾啄与直刺双重功能，是商周至魏晋时期军队的重要兵器。它由戟头与戟柄组成，戟头一般为青铜或钢铁打造，既有用于直刺的矛锋，又有用于勾啄的戈援，在战场上可灵活运用，杀伤力极强。
+                        </p>
+                        <p>
+                            除了实战功能，戟还是重要的礼仪兵器。在汉代，帝王驾前常设执戟卫士，称为“陛戟”，是皇权的重要象征。在文学作品中，“持戟百万”更是成为了军事力量强大的代名词。
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-8 mt-10">
+                        <div class="p-6 rounded-2xl" style="background-color: rgba(184, 134, 11, 0.08);">
+                            <h4 class="text-2xl font-bold mb-4" style="color: var(--bronze-gold);">方天戟</h4>
+                            <p class="text-gray-400 text-lg leading-relaxed">
+                                双月牙刃造型，华丽异常，多见于仪仗与小说演绎。在《三国演义》中，吕布所持的方天画戟更是家喻户晓，成为了猛将的标志性兵器。
+                            </p>
+                        </div>
+                        <div class="p-6 rounded-2xl" style="background-color: rgba(200, 16, 46, 0.08);">
+                            <h4 class="text-2xl font-bold mb-4" style="color: var(--bronze-gold);">青龙戟</h4>
+                            <p class="text-gray-400 text-lg leading-relaxed">
+                                单月牙刃造型，实战性更强，是魏晋时期军队的常用兵器。相比方天戟，它结构更简单，制造更方便，更适合大规模装备军队。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-10">
+                    <div class="artifact-card rounded-3xl p-12">
+                        <h4 class="text-3xl font-bold mb-8" style="color: var(--fire-red);">唐横刀工艺详解：包钢法与覆土烧刃</h4>
+                        <div class="space-y-6 text-lg text-gray-300 leading-relaxed">
+                            <p><span class="text-white font-bold text-xl">包钢法：</span>又称“夹钢”，是将高碳钢作为刀刃部分，包裹在低碳钢或熟铁制成的刀身外。这样，刀刃坚硬锋利，刀身则韧性极佳，不易折断，完美解决了硬度与韧性的矛盾。这一工艺是中国古代钢铁锻造技术的重大突破。</p>
+                            <p><span class="text-white font-bold text-xl">覆土烧刃：</span>在淬火前，用特殊配方的泥土覆盖刀身部分，仅露出刀刃。淬火时，裸露的刀刃冷却速度快，硬度极高；被泥土覆盖的刀身冷却速度慢，保持了较好的韧性。同时，这一工艺还会在刀刃与刀身之间形成一条美丽的“淬火线”，极具观赏价值。</p>
+                        </div>
+                    </div>
+                    <div class="artifact-card rounded-3xl p-12">
+                        <h4 class="text-3xl font-bold mb-8" style="color: var(--fire-red);">马槊槊杆制作工艺：耗时数年的匠心之作</h4>
+                        <div class="space-y-6 text-lg text-gray-300 leading-relaxed">
+                            <p><span class="text-white font-bold text-xl">选料：</span>首选柘木，其次为桑木、柞木等坚韧木材。柘木质地坚硬，纹理细腻，是制作槊杆的最佳材料，有“南檀北柘”之说。</p>
+                            <p><span class="text-white font-bold text-xl">浸油与晾晒：</span>将选好的木材浸入桐油中数月，取出后在通风处晾干，如此反复多次，使木材充分吸收桐油，变得坚韧无比，不易变形、开裂。这一过程往往需要数年时间。</p>
+                            <p><span class="text-white font-bold text-xl">复合与缠绕：</span>将处理好的木材劈成细条，用鱼胶粘合在一起，外面再用丝线或皮条紧密缠绕，然后髹漆，使槊杆既坚韧又有弹性，即使承受巨大的冲击力也不会折断。一杆精良的马槊，从选料到成品，往往需要耗时十余年。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-5xl mx-auto"></div>
+
+    <section id="ranged" class="py-40 px-10" style="background: linear-gradient(180deg, var(--iron-black) 0%, #050a05 50%, var(--iron-black) 100%);">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-32 fade-in-up">
+                <p class="text-gray-500 text-2xl tracking-[0.3em] mb-6 uppercase">Long-Range Deterrence</p>
+                <h2 class="calligraphy-title text-7xl md:text-8xl mb-8" style="color: var(--bronze-gold);">远程威慑</h2>
+                <div class="decorative-line h-1 w-40 mx-auto mb-8"></div>
+                <p class="text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                    箭如流星，弩似雷霆。在冷兵器时代，远程武器是决定战争胜负的关键因素，而秦弩，正是其中的巅峰之作。
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-20 items-start">
+                <div class="space-y-10 fade-in-up">
+                    <div class="artifact-card rounded-3xl p-12">
+                        <div class="flex items-center mb-8">
+                            <span class="px-6 py-3 rounded-full text-lg font-bold tracking-wider" style="background-color: rgba(184, 134, 11, 0.2); color: var(--bronze-gold);">战国 · 秦 · 公元前3世纪</span>
+                        </div>
+                        <h3 class="text-5xl font-black text-white mb-8">秦弩</h3>
+                        <p class="text-3xl mb-8" style="color: var(--fire-red);">标准化生产的奇迹</p>
+                        <div class="space-y-6 text-lg text-gray-300 leading-relaxed">
+                            <p>
+                                秦弩是战国时期秦国的制式远程武器，是秦始皇陵兵马俑坑中出土的最令人震撼的兵器之一。它由弩臂、弩弓、弩机、望山等部分组成，结构精巧，威力巨大，是秦军“横扫六合，一统天下”的重要法宝。
+                            </p>
+                            <p>
+                                秦弩的最大特点在于其高度的标准化生产。出土的秦弩零件，包括弩机、望山、扳机等，规格高度统一，误差极小，损坏后可以快速更换。这在2000多年前的冷兵器时代，堪称“工业化”生产的奇迹，充分体现了秦国先进的军事管理制度。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="artifact-card rounded-3xl p-10 text-center">
+                            <div class="w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center" style="background: radial-gradient(circle, var(--bronze-gold) 0%, transparent 70%);">
+                                <span class="text-5xl font-black text-white">200</span>
+                            </div>
+                            <p class="text-3xl font-black text-white mb-2">200米</p>
+                            <p class="text-gray-400 text-lg">有效射程</p>
+                            <p class="text-gray-500 text-sm mt-2">是汉代弓箭的1.5倍</p>
+                        </div>
+                        <div class="artifact-card rounded-3xl p-10 text-center">
+                            <div class="w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center" style="background: radial-gradient(circle, var(--fire-red) 0%, transparent 70%);">
+                                <span class="text-5xl font-black text-white">300</span>
+                            </div>
+                            <p class="text-3xl font-black text-white mb-2">300斤</p>
+                            <p class="text-gray-400 text-lg">拉力</p>
+                            <p class="text-gray-500 text-sm mt-2">需脚蹬上弦</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-10 fade-in-up">
+                    <div class="artifact-card rounded-3xl p-12">
+                        <h4 class="text-3xl font-bold mb-8" style="color: var(--fire-red);">三大技术突破</h4>
+                        <div class="space-y-8">
+                            <div class="flex items-start p-8 rounded-2xl" style="background-color: rgba(184, 134, 11, 0.08);">
+                                <div class="w-14 h-14 rounded-full flex items-center justify-center mr-8 flex-shrink-0" style="background-color: rgba(184, 134, 11, 0.2);">
+                                    <span class="text-2xl font-black" style="color: var(--bronze-gold);">01</span>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-white mb-4">望山瞄准装置</p>
+                                    <p class="text-gray-400 text-lg leading-relaxed">
+                                        秦弩的弩臂上方设有一个称为“望山”的瞄准装置，类似于现代步枪的标尺。射手可以通过望山调整射击角度，根据目标距离调整弩身的俯仰，大幅提升了射击精度。这是世界上最早的机械式瞄准装置之一，比西方早了近2000年。
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start p-8 rounded-2xl" style="background-color: rgba(184, 134, 11, 0.08);">
+                                <div class="w-14 h-14 rounded-full flex items-center justify-center mr-8 flex-shrink-0" style="background-color: rgba(184, 134, 11, 0.2);">
+                                    <span class="text-2xl font-black" style="color: var(--bronze-gold);">02</span>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-white mb-4">三棱形铁箭头</p>
+                                    <p class="text-gray-400 text-lg leading-relaxed">
+                                        秦弩的箭头采用三棱形设计，三个锋利的棱刃在命中目标时可以造成巨大的伤口，杀伤力极强。同时，三棱形的造型使箭头在飞行过程中更加稳定，精度更高。经检测，秦箭头的硬度可达HRC50，是真正的“破甲利器”。
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start p-8 rounded-2xl" style="background-color: rgba(184, 134, 11, 0.08);">
+                                <div class="w-14 h-14 rounded-full flex items-center justify-center mr-8 flex-shrink-0" style="background-color: rgba(184, 134, 11, 0.2);">
+                                    <span class="text-2xl font-black" style="color: var(--bronze-gold);">03</span>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-white mb-4">标准化生产与互换性</p>
+                                    <p class="text-gray-400 text-lg leading-relaxed">
+                                        秦弩的所有零件，包括弩机的牙、悬刀、望山，甚至小小的销钉，都按照统一的标准制造，误差不超过0.1毫米。这意味着，在战场上，如果一把秦弩的某个零件损坏了，士兵可以立即从其他损坏的秦弩上拆下相同的零件换上，迅速恢复战斗力。这是中国古代军事工业标准化的杰出典范。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="artifact-card rounded-3xl p-12">
+                        <h4 class="text-3xl font-bold mb-8" style="color: var(--fire-red);">战术应用：强弩三轮齐射</h4>
+                        <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                            秦军将弩兵分为三排，采用“强弩三轮齐射”的战术：第一排弩兵瞄准射击，第二排弩兵准备，第三排弩兵上弦。射击完毕后，三排互换位置，循环往复，形成持续不断的压制火力。
+                        </p>
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                            在长平之战等关键战役中，秦军的强弩三轮齐射战术发挥了决定性作用。密集的箭雨如蝗虫般飞向敌阵，使赵军等对手根本无法抬头，更无法组织有效的反击。在秦军的远程压制下，六国军队往往未及近战便已崩溃，这正是秦弩强大威慑力的最佳体现。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-5xl mx-auto"></div>
+
+    <section id="ceremony" class="py-40 px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-32 fade-in-up">
+                <p class="text-gray-500 text-2xl tracking-[0.3em] mb-6 uppercase">Ceremonial Weapons</p>
+                <h2 class="calligraphy-title text-7xl md:text-8xl mb-8" style="color: var(--bronze-gold);">礼仪重器</h2>
+                <div class="decorative-line h-1 w-40 mx-auto mb-8"></div>
+                <p class="text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                    兵器不仅是杀伐的工具，更是权力与身份的象征，礼仪与文明的载体。这些礼仪重器，承载着中华文明的精神内核。
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="artifact-card rounded-3xl overflow-hidden fade-in-up">
+                    <div class="p-12">
+                        <div class="flex items-center mb-8">
+                            <span class="px-6 py-3 rounded-full text-lg font-bold tracking-wider" style="background-color: rgba(184, 134, 11, 0.2); color: var(--bronze-gold);">商周 · 权力象征</span>
+                        </div>
+                        <h3 class="text-5xl font-black text-white mb-6">斧 / 钺</h3>
+                        <p class="text-3xl mb-8" style="color: var(--fire-red);">军事统帅权的象征</p>
+                        <div class="space-y-6 text-lg text-gray-300 leading-relaxed mb-10">
+                            <p>
+                                钺由斧发展而来，是中国古代最重要的礼仪兵器之一。在商周时期，钺不仅是兵器，更是军事统帅权与刑杀权的象征。天子赐钺给诸侯或将帅，即意味着授予其征伐之权；君主在朝堂上陈列斧钺，则是皇权至高无上的象征。
+                            </p>
+                            <p>
+                                1976年，河南省安阳市殷墟妇好墓出土了两件青铜钺，其中一件通长39.5厘米，刃宽37.3厘米，重达9公斤，钺身饰有双虎噬人纹，气势恢宏。这两件钺的出土，确凿无疑地证明了妇好作为商代女帅的尊贵身份与军事权力。
+                            </p>
+                        </div>
+                        <div class="p-8 rounded-2xl" style="background-color: rgba(184, 134, 11, 0.08);">
+                            <h4 class="text-2xl font-bold mb-4" style="color: var(--bronze-gold);">妇好钺：女帅的荣耀</h4>
+                            <p class="text-gray-400 text-lg leading-relaxed">
+                                妇好是商王武丁的妻子，也是中国历史上有文字记载的第一位女性军事统帅。她曾多次率军出征，北击土方，西伐羌方，南征夷方，为商王朝的稳定与扩张立下了赫赫战功。妇好钺的出土，正是这位传奇女帅一生戎马的最佳见证。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="artifact-card rounded-3xl overflow-hidden fade-in-up">
+                    <div class="p-12">
+                        <div class="flex items-center mb-8">
+                            <span class="px-6 py-3 rounded-full text-lg font-bold tracking-wider" style="background-color: rgba(200, 16, 46, 0.2); color: var(--fire-red);">历代 · 百兵之祖</span>
+                        </div>
+                        <h3 class="text-5xl font-black text-white mb-6">棍</h3>
+                        <p class="text-3xl mb-8" style="color: var(--fire-red);">最古老的兵器</p>
+                        <div class="space-y-6 text-lg text-gray-300 leading-relaxed mb-10">
+                            <p>
+                                棍是人类历史上最古老的兵器之一，被誉为“百兵之祖”。早在旧石器时代，我们的祖先便开始使用木棍作为狩猎与自卫的工具。因其取材方便、用法多样、简单实用，棍在数千年的历史中始终是军队训练、民间防身、江湖行走的常用武器。
+                            </p>
+                            <p>
+                                棍不仅是实战兵器，也是重要的礼仪与执法用具。在古代衙门，衙役使用的“水火棍”（中间红、两端黑）是执法权的象征；在民间，“哨棒”（一头中空，可吹响）是旅人防身的常用武器，《水浒传》中武松打虎所用的正是哨棒。
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="p-6 rounded-2xl" style="background-color: rgba(184, 134, 11, 0.08);">
+                                <h4 class="text-2xl font-bold mb-4" style="color: var(--bronze-gold);">哨棒</h4>
+                                <p class="text-gray-400 text-lg leading-relaxed">
+                                    民间防身武器，一头中空，可吹响报警。《水浒传》中武松打虎，所用的便是这种哨棒。它既可以作为武器，又可以作为行路时的拐杖，一物两用，非常实用。
+                                </p>
+                            </div>
+                            <div class="p-6 rounded-2xl" style="background-color: rgba(200, 16, 46, 0.08);">
+                                <h4 class="text-2xl font-bold mb-4" style="color: var(--bronze-gold);">水火棍</h4>
+                                <p class="text-gray-400 text-lg leading-relaxed">
+                                    古代衙门衙役的执法用具，棍身中间漆红色，两端漆黑色，象征“水火无情”。它不仅是用来行刑的工具，也是官府权威的象征，代表着法律的威严。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-5xl mx-auto"></div>
+
+    <section id="heritage" class="py-40 px-10" style="background: linear-gradient(180deg, var(--iron-black) 0%, #0f0f0f 100%);">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-32 fade-in-up">
+                <p class="text-gray-500 text-2xl tracking-[0.3em] mb-6 uppercase">Heritage & Innovation</p>
+                <h2 class="calligraphy-title text-7xl md:text-8xl mb-8" style="color: var(--bronze-gold);">传承与创新</h2>
+                <div class="decorative-line h-1 w-40 mx-auto mb-8"></div>
+                <p class="text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                    古法复原，让千年神兵重现于世；文创设计，让古老文明融入现代生活。传承与创新，让中华文明在新时代绽放新的光彩。
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-20 items-start mb-24">
+                <div class="space-y-10 fade-in-up">
+                    <div class="artifact-card rounded-3xl p-12">
+                        <div class="flex items-center mb-8">
+                            <span class="px-6 py-3 rounded-full text-lg font-bold tracking-wider" style="background-color: rgba(184, 134, 11, 0.2); color: var(--bronze-gold);">古法复原</span>
+                        </div>
+                        <h3 class="text-5xl font-black text-white mb-8">重现千年神兵</h3>
+                        <div class="space-y-6 text-lg text-gray-300 leading-relaxed">
+                            <p>
+                                当代工匠与学者通过对出土文物的研究，结合文献记载，正在逐步复原中国古代兵器的传统制作工艺。从块炼铁到百炼钢，从包钢法到覆土烧刃，这些失传已久的古老技艺正在被重新发掘、重现于世。
+                            </p>
+                            <p>
+                                古法复原不仅是对历史的致敬，更是对中华文明的传承。通过亲手制作，我们能够更深刻地理解古代工匠的智慧，更真切地感受中华文明的厚重与辉煌。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 gap-8">
+                        <div class="artifact-card rounded-3xl p-10">
+                            <h4 class="text-3xl font-bold mb-6" style="color: var(--fire-red);">唐横刀古法复原流程</h4>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-16 h-16 rounded-full flex items-center justify-center mr-6 flex-shrink-0" style="background-color: rgba(184, 134, 11, 0.15);">
+                                        <span class="text-2xl font-black" style="color: var(--bronze-gold);">1</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-xl font-bold text-white mb-2">选料与锻打</p>
+                                        <p class="text-gray-400 text-lg">精选优质钢材，反复加热折叠锻打，挤出杂质，使质地纯净</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-16 h-16 rounded-full flex items-center justify-center mr-6 flex-shrink-0" style="background-color: rgba(184, 134, 11, 0.15);">
+                                        <span class="text-2xl font-black" style="color: var(--bronze-gold);">2</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-xl font-bold text-white mb-2">包钢与成型</p>
+                                        <p class="text-gray-400 text-lg">采用包钢法，将高碳钢刃部包裹在低碳钢刀身外，锻打成型</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-16 h-16 rounded-full flex items-center justify-center mr-6 flex-shrink-0" style="background-color: rgba(184, 134, 11, 0.15);">
+                                        <span class="text-2xl font-black" style="color: var(--bronze-gold);">3</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-xl font-bold text-white mb-2">覆土与烧刃</p>
+                                        <p class="text-gray-400 text-lg">用特殊泥土覆盖刀身，仅露刀刃，进行淬火，形成独特的淬火线</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-16 h-16 rounded-full flex items-center justify-center mr-6 flex-shrink-0" style="background-color: rgba(184, 134, 11, 0.15);">
+                                        <span class="text-2xl font-black" style="color: var(--bronze-gold);">4</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-xl font-bold text-white mb-2">研磨与装饰</p>
+                                        <p class="text-gray-400 text-lg">精细研磨，安装刀柄、刀镡，进行错金、镶嵌等装饰，最终成器</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-10 fade-in-up">
+                    <div class="artifact-card rounded-3xl p-12">
+                        <div class="flex items-center mb-8">
+                            <span class="px-6 py-3 rounded-full text-lg font-bold tracking-wider" style="background-color: rgba(200, 16, 46, 0.2); color: var(--fire-red);">文创设计</span>
+                        </div>
+                        <h3 class="text-5xl font-black text-white mb-8">让古老文明融入现代</h3>
+                        <div class="space-y-6 text-lg text-gray-300 leading-relaxed">
+                            <p>
+                                以中国古代兵器与器物为灵感，设计师们创造出了一系列精美的文创产品。从饕餮纹书签到云纹茶具，从兵器主题服饰到剑格桌面摆件，这些文创产品将古老的文明元素与现代的设计理念完美结合，让厚重的历史变得生动有趣。
+                            </p>
+                            <p>
+                                文创设计不仅是对传统文化的创新表达，更是让中华文明走进日常生活的重要途径。通过这些文创产品，更多的人能够接触、了解并喜爱上中国历史兵器与器物文明，让古老的智慧在现代社会继续发光发热。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="artifact-card rounded-3xl p-10 text-center">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center" style="background-color: rgba(184, 134, 11, 0.15);">
+                                <span class="calligraphy-title text-3xl" style="color: var(--bronze-gold);">书</span>
+                            </div>
+                            <h4 class="text-2xl font-bold text-white mb-4">饕餮纹书签</h4>
+                            <p class="text-gray-400 text-lg">以商周青铜器饕餮纹为灵感，古朴厚重，极具收藏价值</p>
+                        </div>
+                        <div class="artifact-card rounded-3xl p-10 text-center">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center" style="background-color: rgba(184, 134, 11, 0.15);">
+                                <span class="calligraphy-title text-3xl" style="color: var(--bronze-gold);">茶</span>
+                            </div>
+                            <h4 class="text-2xl font-bold text-white mb-4">汉代云纹茶具</h4>
+                            <p class="text-gray-400 text-lg">以汉代漆器云气纹为设计灵感，典雅大气，品味非凡</p>
+                        </div>
+                        <div class="artifact-card rounded-3xl p-10 text-center">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center" style="background-color: rgba(184, 134, 11, 0.15);">
+                                <span class="calligraphy-title text-3xl" style="color: var(--bronze-gold);">衣</span>
+                            </div>
+                            <h4 class="text-2xl font-bold text-white mb-4">兵器主题服饰</h4>
+                            <p class="text-gray-400 text-lg">简约几何设计，将兵器元素融入日常穿搭，低调而有内涵</p>
+                        </div>
+                        <div class="artifact-card rounded-3xl p-10 text-center">
+                            <div class="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center" style="background-color: rgba(184, 134, 11, 0.15);">
+                                <span class="calligraphy-title text-3xl" style="color: var(--bronze-gold);">饰</span>
+                            </div>
+                            <h4 class="text-2xl font-bold text-white mb-4">剑格桌面摆件</h4>
+                            <p class="text-gray-400 text-lg">以古代剑格为原型，简约大气，是书房、办公室的绝佳装饰</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center fade-in-up">
+                <div class="decorative-line h-1 w-64 mx-auto mb-12"></div>
+                <p class="text-3xl text-gray-300 mb-8 leading-relaxed max-w-4xl mx-auto">
+                    铁与火的碰撞，铸就了中华文明的锋刃与辉煌；<br>
+                    古与今的交融，让古老的智慧在新时代继续传承。
+                </p>
+                <h2 class="calligraphy-title text-7xl md:text-8xl mb-8 text-shadow-epic" style="color: var(--bronze-gold);">
+                    铁火文明 · 传承不息
+                </h2>
+                <div class="decorative-line h-1 w-64 mx-auto"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 px-10" style="background-color: #030303;">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row justify-between items-center mb-16">
+                <div class="flex items-center space-x-6 mb-10 lg:mb-0">
+                    <div class="w-20 h-20 rounded-full border-3 flex items-center justify-center" style="border-color: var(--bronze-gold);">
+                        <span class="calligraphy-title text-4xl" style="color: var(--bronze-gold);">铁</span>
+                    </div>
+                    <span class="calligraphy-title text-5xl text-white tracking-widest">铁火文明</span>
+                </div>
+                <div class="text-center lg:text-right">
+                    <p class="text-2xl text-gray-300 mb-4">铁与火之歌 · 中国历史兵器与器物文明</p>
+                    <p class="text-gray-500 text-lg">传承中华文明，弘扬传统文化</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-10 text-center">
+                <p class="text-gray-600 text-lg">© 2026 铁火文明 · 传承中华文明 · 致敬古代工匠</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.08,
+            rootMargin: '0px 0px -60px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        document.querySelectorAll('.artifact-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.99)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
